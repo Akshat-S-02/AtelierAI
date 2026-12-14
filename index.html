@@ -592,13 +592,22 @@ select.finput option{background:var(--ink2)}
 <script>
 // ── API (routes through /api/claude; the server owns the model, token limits and stylist prompts) ──
 async function callClaude(task, messages, context) {
-  const res = await fetch('/api/claude', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ task, messages, context })
-  });
+  let res;
+  try {
+    res = await fetch('/api/claude', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ task, messages, context })
+    });
+  } catch(e) {
+    // No response at all (Safari reports "Load failed"): the connection dropped, often because the
+    // phone locked or switched apps mid-request, or the upload stalled on a weak connection.
+    throw new Error('The connection dropped before the AI replied. Keep this screen open until it finishes, check your connection, and try again.');
+  }
   let data;
-  try { data = await res.json(); } catch(e) { throw new Error(`Server returned ${res.status}`); }
+  try { data = await res.json(); } catch(e) {
+    throw new Error(res.status === 413 ? 'Your photos are too large to send. Remove one and try again.' : `Server returned ${res.status}`);
+  }
   if (data.error) throw new Error(data.error.message || JSON.stringify(data.error));
   return data;
 }
@@ -904,7 +913,19 @@ async function runAnalysis() {
     if(si>steps.length) clearInterval(timer);
   }, 1000);
 
-  const content = photos.map(b64 => ({ type:'image', source:{ type:'base64', media_type:b64.split(';')[0].split(':')[1]||'image/jpeg', data:b64.split(',')[1] } }));
+  // Send smaller copies than we store: plenty for colour and shape, and much quicker to upload
+  // on mobile data. The server accepts about 4.5 MB per request.
+  const sendable = await Promise.all(photos.map(b64 => resizeImage(b64, 800, 0.8)));
+  const totalBytes = sendable.reduce((n, b64) => n + b64.length, 0);
+  if (totalBytes > 3.5 * 1024 * 1024) {
+    clearInterval(timer);
+    document.getElementById('analyzing-state').style.display = 'none';
+    document.getElementById('results-content').innerHTML = `<div style="padding:20px;color:var(--rose);font-size:13px;line-height:1.7">Your photos are too large to send together. Remove one and try again.</div>`;
+    document.getElementById('results-content').style.display = 'block';
+    document.getElementById('analyze-btn').disabled = false;
+    return;
+  }
+  const content = sendable.map(b64 => ({ type:'image', source:{ type:'base64', media_type:'image/jpeg', data:b64.split(',')[1] } }));
   const wardrobeNote = S.wardrobe.length
     ? 'Use the wardrobe in the client file only to understand their style aesthetic.'
     : 'No wardrobe on file yet: infer their style aesthetic from any clothing visible in the photos.';

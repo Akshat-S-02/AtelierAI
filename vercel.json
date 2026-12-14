@@ -1,4 +1,8 @@
 {
+  "functions": {
+    "api/claude.js": { "maxDuration": 60 },
+    "api/tryon.js": { "maxDuration": 60 }
+  },
   "rewrites": [
     {
       "source": "/api/claude",
