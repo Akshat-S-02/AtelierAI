@@ -290,6 +290,29 @@ select.finput option{background:var(--ink2)}
   .toast{left:14px;right:14px;bottom:14px;max-width:none}
   .gen-outfits-row{flex-direction:column;align-items:stretch}
 }
+
+/* ── STYLIST UPGRADE ── */
+.about-box{margin:0 0 16px;border:0.5px solid #2A2620;border-radius:var(--r2);background:var(--ink3)}
+.about-box summary{cursor:pointer;padding:10px 12px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold2);list-style:none}
+.about-box summary::-webkit-details-marker{display:none}
+.about-box summary::after{content:'  +';color:var(--muted)}
+.about-box[open] summary::after{content:'  –'}
+.about-body{padding:4px 12px 12px}
+.about-body .fgroup{margin-bottom:10px}
+.about-body .finput{padding:7px 10px;font-size:12px}
+.fcheck{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--cream2);cursor:pointer}
+.note-box{font-size:11px;color:var(--muted2);line-height:1.6;background:rgba(191,160,84,0.06);border:0.5px solid rgba(191,160,84,0.22);border-radius:var(--r2);padding:10px 12px;margin-top:10px}
+.note-box ul{margin:6px 0 0 16px}
+.avoid-note{font-size:11px;color:var(--muted2);margin-top:6px;line-height:1.55}
+.formula{margin:0 0 10px;font-size:11px;line-height:1.5}
+.formula-row{display:flex;gap:8px;padding:3px 0;border-bottom:0.5px dashed #2A2620}
+.formula-k{width:82px;flex-shrink:0;color:var(--muted);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding-top:2px}
+.formula-v{color:var(--cream2)}
+.formula-v.gap{color:var(--gold2)}
+.ocard-why{font-size:11px;color:var(--muted2);line-height:1.5;margin-bottom:9px;font-style:italic}
+.ocard-split{font-size:10px;color:var(--muted);margin-bottom:8px;letter-spacing:0.3px}
+.gaps-box{background:var(--ink2);border:0.5px solid #2A2620;border-radius:var(--r3);padding:14px 16px;margin-bottom:16px;display:none}
+.gaps-box .psc-item{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -327,7 +350,7 @@ select.finput option{background:var(--ink2)}
   <div class="analysis-hero">
     <div class="upload-panel">
       <div class="panel-title">Upload Your Photos</div>
-      <div class="panel-sub">Upload 2–4 photos from different angles. AI will analyse your body shape, face shape, skin tone, and undertone — and recommend a haircut, beard & moustache style to match — to generate your complete personal style profile.</div>
+      <div class="panel-sub">Upload 1–4 photos taken in natural daylight with no filter. The AI reads your skin depth, undertone, contrast, face shape and proportions to build your colour season, best shades, neutrals, metals, fits and hair advice. Indoor yellow light and filters skew undertone.</div>
       <div class="upload-grid">
         <div class="upload-slot" id="slot-front" onclick="document.getElementById('fi-front').click()">
           <div class="slot-icon">🧍</div><div class="slot-label">Front View</div>
@@ -342,10 +365,29 @@ select.finput option{background:var(--ink2)}
           <div class="slot-icon">📸</div><div class="slot-label">Full Body</div>
         </div>
       </div>
+      <details class="about-box" id="about-box" open>
+        <summary>About you · makes the advice fit your life</summary>
+        <div class="about-body">
+          <div class="frow">
+            <div class="fgroup"><label class="flabel" for="ab-style">I dress in</label><select class="finput" id="ab-style" onchange="saveAbout()"><option value="">Prefer not to say</option><option value="menswear">Menswear</option><option value="womenswear">Womenswear</option><option value="both">Both</option><option value="androgynous">Androgynous</option></select></div>
+            <div class="fgroup"><label class="flabel" for="ab-city">City / region</label><input class="finput" id="ab-city" placeholder="e.g. Pune, India" onchange="saveAbout()"></div>
+          </div>
+          <div class="frow">
+            <div class="fgroup"><label class="flabel" for="ab-climate">Climate</label><select class="finput" id="ab-climate" onchange="saveAbout()"><option value="">—</option><option>Hot &amp; humid</option><option>Hot &amp; dry</option><option>Mild / temperate</option><option>Cold</option><option>Seasonal mix</option></select></div>
+            <div class="fgroup"><label class="flabel" for="ab-budget">Budget</label><select class="finput" id="ab-budget" onchange="saveAbout()"><option value="">—</option><option>Budget</option><option>Mid-range</option><option>Premium</option><option>Luxury</option></select></div>
+          </div>
+          <div class="frow">
+            <div class="fgroup"><label class="flabel" for="ab-vibe">Style vibe</label><input class="finput" id="ab-vibe" placeholder="Classic, minimal, streetwear, ethnic…" onchange="saveAbout()"></div>
+            <div class="fgroup"><label class="flabel" for="ab-occ">Dress mostly for</label><input class="finput" id="ab-occ" placeholder="Office, college, weddings…" onchange="saveAbout()"></div>
+          </div>
+          <div class="fgroup"><label class="flabel" for="ab-body">Fit notes (optional)</label><input class="finput" id="ab-body" placeholder="Height, what you like to show off or play down" onchange="saveAbout()"></div>
+          <label class="fcheck"><input type="checkbox" id="ab-facial" onchange="saveAbout()"> Include beard &amp; moustache advice</label>
+        </div>
+      </details>
       <button class="analyze-btn" id="analyze-btn" onclick="runAnalysis()" disabled>Analyse My Style Profile</button>
       <div class="tip-row">
-        <div class="tip">Natural lighting</div>
-        <div class="tip">Fitted clothing</div>
+        <div class="tip">Natural daylight</div>
+        <div class="tip">No filters</div>
         <div class="tip">Neutral background</div>
         <div class="tip">Min. 1 photo</div>
       </div>
@@ -362,7 +404,7 @@ select.finput option{background:var(--ink2)}
           <div class="scan-step" id="ss1"><div class="step-dot"></div>Detecting skin tone & undertone</div>
           <div class="scan-step" id="ss2"><div class="step-dot"></div>Analysing face shape & features</div>
           <div class="scan-step" id="ss3"><div class="step-dot"></div>Measuring body proportions</div>
-          <div class="scan-step" id="ss4"><div class="step-dot"></div>Identifying body shape</div>
+          <div class="scan-step" id="ss4"><div class="step-dot"></div>Reading contrast &amp; colour season</div>
           <div class="scan-step" id="ss5"><div class="step-dot"></div>Building colour palette</div>
           <div class="scan-step" id="ss6"><div class="step-dot"></div>Generating recommendations</div>
         </div>
@@ -413,7 +455,10 @@ select.finput option{background:var(--ink2)}
     <button class="occbtn" onclick="filterO(this,'evening')">Evening</button>
     <button class="occbtn" onclick="filterO(this,'date')">Date Night</button>
     <button class="occbtn" onclick="filterO(this,'ethnic')">Ethnic</button>
+    <button class="occbtn" onclick="filterO(this,'wedding')">Wedding</button>
+    <button class="occbtn" onclick="filterO(this,'festive')">Festive</button>
   </div>
+  <div class="gaps-box" id="outfit-gaps"></div>
   <div class="ogrid" id="outfit-grid"></div>
 </div>
 
@@ -425,10 +470,12 @@ select.finput option{background:var(--ink2)}
         <button class="qp" onclick="qsend('What colours suit my skin tone and undertone best?')">Best colours for my tone</button>
         <button class="qp" onclick="qsend('What styles and silhouettes work best for my body shape?')">Styles for my shape</button>
         <button class="qp" onclick="qsend('What clothing should I buy to maximise my wardrobe combinations?')">What to buy next</button>
-        <button class="qp" onclick="qsend('Suggest a complete outfit for a formal dinner tonight')">Formal dinner outfit</button>
+        <button class="qp" onclick="qsend('Suggest a complete outfit for a formal dinner tonight: top, bottom, layer, shoes and accessories, using my wardrobe where possible.')">Formal dinner outfit</button>
         <button class="qp" onclick="qsend('What patterns and fabrics work best for my profile?')">Best patterns for me</button>
         <button class="qp" onclick="qsend('Which items in my wardrobe are most versatile and why?')">Most versatile pieces</button>
-        <button class="qp" onclick="qsend('Based on my face shape and the overall style of my wardrobe, what haircut, beard, and moustache would suit me best?')">Best haircut & beard for me</button>
+        <button class="qp" onclick="qsend('Based on my face shape, hair texture and the overall style of my wardrobe, what haircut and grooming would suit me best?')">Best haircut for me</button>
+        <button class="qp" onclick="qsend('Which metals, jewellery, watch and shoe colours suit me, and how do I match my leathers?')">Metals &amp; shoes</button>
+        <button class="qp" onclick="qsend('I have an Indian wedding function coming up. Ask me which function, the city and the dress code, then build the full look from my wardrobe and tell me what is missing.')">Dress me for a wedding</button>
       </div>
       <div class="chat-messages" id="chat-messages">
         <div class="cmsg">
@@ -543,35 +590,103 @@ select.finput option{background:var(--ink2)}
 </div>
 
 <script>
-// ── SINGLE API CALL FUNCTION (routes through /api/claude) ──
-async function callClaude(body) {
+// ── API (routes through /api/claude; the server owns the model, token limits and stylist prompts) ──
+async function callClaude(task, messages, context) {
   const res = await fetch('/api/claude', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body)
+    body: JSON.stringify({ task, messages, context })
   });
-  const data = await res.json();
+  let data;
+  try { data = await res.json(); } catch(e) { throw new Error(`Server returned ${res.status}`); }
   if (data.error) throw new Error(data.error.message || JSON.stringify(data.error));
   return data;
 }
+function replyText(data){ return (data.content||[]).map(b=>b.text||'').join(''); }
+function parseJSON(raw, kind){
+  const m = raw.match(kind==='array' ? /\[[\s\S]*\]/ : /\{[\s\S]*\}/);
+  if(!m) throw new Error('No JSON found in response');
+  return JSON.parse(m[0]);
+}
+
+// ── SAFE OUTPUT (AI replies and item names are untrusted: escape before they go into HTML) ──
+function esc(v){ return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function safeHex(v, fallback='#888888'){ const s=String(v||'').trim(); return /^#[0-9a-fA-F]{3,8}$/.test(s) ? s : fallback; }
 
 // ── STATE ──
 const S = {
-  photos: JSON.parse(localStorage.getItem('atelier_photos') || '{"front":null,"side":null,"face":null,"full":null}'),
+  photos: {front:null,side:null,face:null,full:null},
   photoCount: 0,
-  profile: JSON.parse(localStorage.getItem('atelier_profile') || 'null'),
-  wardrobe: JSON.parse(localStorage.getItem('atelier_wardrobe') || '[]'),
+  profile: null,
+  wardrobe: [],
   chatHistory: [],
   modalImg: null,
   editingId: null,
-  wornLog: JSON.parse(localStorage.getItem('atelier_wornlog') || '[]'),
-  aiOutfits: JSON.parse(localStorage.getItem('atelier_ai_outfits') || 'null'),
-  aiOutfitsKey: localStorage.getItem('atelier_ai_outfits_key') || null,
+  wornLog: [],
+  aiOutfits: null,
+  aiOutfitsKey: null,
+  outfitGaps: [],
+  about: {},
 };
 
-function savePhotos(){ try{ localStorage.setItem('atelier_photos', JSON.stringify(S.photos)); }catch(e){} }
+// ── STORAGE ──
+// IndexedDB, not localStorage: localStorage caps at ~5 MB, which photos and wardrobe images
+// outgrow quickly, and its saves were failing silently.
+const Store = (() => {
+  let dbp;
+  const db = () => dbp || (dbp = new Promise((resolve, reject) => {
+    const r = indexedDB.open('atelier', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => resolve(r.result);
+    r.onerror = () => reject(r.error);
+  }));
+  const run = async (mode, fn) => {
+    const d = await db();
+    return new Promise((resolve, reject) => {
+      const t = d.transaction('kv', mode);
+      const req = fn(t.objectStore('kv'));
+      t.oncomplete = () => resolve(req.result);
+      t.onerror = () => reject(t.error);
+      t.onabort = () => reject(t.error);
+    });
+  };
+  return { get: k => run('readonly', s => s.get(k)), set: (k, v) => run('readwrite', s => s.put(v, k)) };
+})();
 
-// ── IMAGE RESIZE (keeps localStorage small & API calls fast) ──
+function persist(key, val){
+  Store.set(key, val).catch(err => showToast(`Couldn't save your data (${(err && err.name) || 'storage error'}). Free up browser storage and try again.`));
+}
+
+const STORE_KEYS = [
+  ['photos','atelier_photos',{front:null,side:null,face:null,full:null}],
+  ['profile','atelier_profile',null],
+  ['wardrobe','atelier_wardrobe',[]],
+  ['wornLog','atelier_wornlog',[]],
+  ['aiOutfits','atelier_ai_outfits',null],
+  ['aiOutfitsKey','atelier_ai_outfits_key',null],
+  ['outfitGaps','atelier_outfit_gaps',[]],
+  ['about','atelier_about',{}],
+];
+
+async function loadState(){
+  for (const [prop, key, fallback] of STORE_KEYS) {
+    let v;
+    try { v = await Store.get(key); } catch(e) { v = undefined; }
+    if (v === undefined) {
+      // One-time move of data saved by the older localStorage version
+      const legacy = localStorage.getItem(key);
+      if (legacy !== null) {
+        try { v = key === 'atelier_ai_outfits_key' ? legacy : JSON.parse(legacy); } catch(e) { v = undefined; }
+        if (v !== undefined) { try { await Store.set(key, v); localStorage.removeItem(key); } catch(e) {} }
+      }
+    }
+    S[prop] = v === undefined ? fallback : v;
+  }
+}
+
+function savePhotos(){ persist('atelier_photos', S.photos); }
+
+// ── IMAGE RESIZE (keeps storage small & API calls fast) ──
 function resizeImage(dataUrl, maxDim, quality) {
   return new Promise((resolve) => {
     const img = new Image();
@@ -606,13 +721,15 @@ const DEMO_OUTFITS = [
   { name:'Traditional Fusion', occ:'ethnic', score:95, worn:false, tags:['Ethnic','Heritage'], colors:['#8B1A1A','#BFA054','#4A2912'], desc:'Burgundy kurta · Gold embroidery · Brown juttis' },
   { name:'Smart Casual Friday', occ:'casual', score:87, worn:false, tags:['Casual','Smart'], colors:['#8B7355','#4A6741','#C4956A'], desc:'Camel Henley · Olive chinos · Tan leather loafers' },
   { name:'Business Casual', occ:'business', score:88, worn:false, tags:['Business','Relaxed'], colors:['#2C3E2D','#F2EDE4','#8B7355'], desc:'Forest shirt · Cream trousers · Camel leather belt' },
-  { name:'Festive Formal', occ:'ethnic', score:92, worn:false, tags:['Ethnic','Festive'], colors:['#1A3A2A','#BFA054','#F2EDE4'], desc:'Deep green sherwani · Gold dupatta · Cream churidar' },
+  { name:'Festive Formal', occ:'festive', score:92, worn:false, tags:['Festive','Diwali'], colors:['#1A3A2A','#BFA054','#F2EDE4'], desc:'Deep green silk kurta set · Gold zari stole · Cream churidar · Gold juttis' },
   { name:'Casual Sunday', occ:'casual', score:85, worn:false, tags:['Casual','Comfort'], colors:['#F2EDE4','#8B7355','#2C3E2D'], desc:'Cream oversized tee · Sand shorts · Olive cap' },
 ];
 
 // ── INIT ──
-function init() {
+async function init() {
   checkApiStatus();
+  await loadState();
+  restoreAbout();
   restorePhotoSlots();
   if(S.profile) { showProfileResults(S.profile); updateSideProfile(S.profile); }
   renderWardrobe('all');
@@ -621,22 +738,73 @@ function init() {
   updateStats();
 }
 
+// Health check is a GET that only reports whether the key is configured: no API call is spent.
 async function checkApiStatus() {
+  const dot=document.getElementById('status-dot'), label=document.getElementById('status-label');
   try {
-    const res = await fetch('/api/claude', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ model:'claude-sonnet-5', max_tokens:1, messages:[{role:'user',content:'hi'}] }) });
-    const d = await res.json();
-    const ok = !d.error;
-    document.getElementById('status-dot').style.background = ok ? '#4A8A5C' : '#A85C5C';
-    let label = 'AI Connected';
-    if(!ok){
-      const t=d.error.type||'';
-      label = t==='authentication_error' ? 'API Key Missing' : t==='not_found_error' ? 'Model Unavailable' : 'API Error';
-    }
-    document.getElementById('status-label').textContent = label;
+    const d = await (await fetch('/api/claude')).json();
+    dot.style.background = d.ok ? '#4A8A5C' : '#A85C5C';
+    label.textContent = d.ok ? 'AI Ready' : 'API Key Missing';
   } catch(e) {
-    document.getElementById('status-dot').style.background = '#A85C5C';
-    document.getElementById('status-label').textContent = 'Server Error';
+    dot.style.background = '#A85C5C';
+    label.textContent = 'Server Error';
   }
+}
+
+// ── ABOUT YOU ──
+const ABOUT_FIELDS = { style:'ab-style', city:'ab-city', climate:'ab-climate', budget:'ab-budget', vibe:'ab-vibe', occasions:'ab-occ', fitNotes:'ab-body' };
+
+function saveAbout(){
+  const a = {};
+  for (const [k,id] of Object.entries(ABOUT_FIELDS)) a[k] = document.getElementById(id).value.trim();
+  a.facialHair = document.getElementById('ab-facial').checked;
+  S.about = a;
+  persist('atelier_about', a);
+}
+
+function restoreAbout(){
+  const a = S.about || {};
+  for (const [k,id] of Object.entries(ABOUT_FIELDS)) document.getElementById(id).value = a[k] || '';
+  document.getElementById('ab-facial').checked = !!a.facialHair;
+  if (S.profile) document.getElementById('about-box').open = false;
+}
+
+// ── CONTEXT FOR THE STYLIST (sent as facts; the server keeps the instructions) ──
+function aboutCtx(){
+  const a = S.about || {};
+  const lines = [
+    `Style preference: ${a.style || 'not stated; keep advice gender-neutral and offer options across menswear and womenswear'}`,
+    a.city && `City/region: ${a.city}`,
+    a.climate && `Climate: ${a.climate}`,
+    a.budget && `Budget: ${a.budget}`,
+    a.vibe && `Style vibe: ${a.vibe}`,
+    a.occasions && `Dresses mostly for: ${a.occasions}`,
+    a.fitNotes && `Fit notes in their own words: ${a.fitNotes}`,
+    `Facial-hair advice requested: ${a.facialHair ? 'yes' : 'no'}`,
+  ].filter(Boolean);
+  return 'ABOUT THE CLIENT\n' + lines.join('\n');
+}
+
+function profileCtx(){
+  const p = S.profile;
+  if(!p) return 'PROFILE: no photo analysis yet.';
+  const names = a => (a||[]).map(c=>c.name).join(', ') || '—';
+  const g = p.grooming || {};
+  return `PROFILE
+Skin: ${p.skinTone}${p.skinDepth?` (${p.skinDepth})`:''} · Undertone: ${p.undertone} · Contrast: ${p.contrastLevel||'unknown'} · Season: ${p.seasonSubtype||p.seasonalPalette||'unknown'}${p.provisional?' · PROVISIONAL (photo lighting not ideal)':''}
+Face: ${p.faceShape} · Body: ${p.bodyShape}. ${p.bodyProportions||''}
+Best colours: ${names(p.bestColors)}
+Neutrals: ${names(p.neutrals)}
+Avoid near face: ${names(p.avoidColors)}
+Metals: ${(p.metals&&p.metals.best)||'—'} · Leather/shoe colours: ${(p.leatherShoes&&p.leatherShoes.colors)||'—'}
+Best fits: ${(p.bestFits||[]).join('; ')}
+Necklines: ${p.necklines||'—'} · Patterns/textures: ${p.patternsTextures||'—'}
+Hair: ${g.haircut||'—'}${g.beard?` · Beard: ${g.beard}`:''}${g.moustache?` · Moustache: ${g.moustache}`:''}`;
+}
+
+function wardrobeCtx(){
+  if(!S.wardrobe.length) return 'WARDROBE: empty.';
+  return `WARDROBE (${S.wardrobe.length} items)\n` + S.wardrobe.map(i=>`- ${i.name} (${i.color||'—'}, ${i.category}${i.fabric?`, ${i.fabric}`:''}, for ${(i.occasions||[]).join('/')||'—'}, match ${i.matchScore}%, worn ${i.worn||0}x)`).join('\n');
 }
 
 // ── NAV ──
@@ -694,9 +862,32 @@ function restorePhotoSlots(){
 }
 
 // ── ANALYSIS ──
+const ANALYSIS_SCHEMA = `{"photoQuality":{"lighting":"daylight | warm indoor | cool indoor | mixed | unclear","filtersSuspected":false,"note":"1 sentence on how lighting or filters affect this read"},
+"provisional":false,
+"skinDepth":"fair | light | wheatish | medium | dusky | deep",
+"skinTone":"descriptive name","skinHex":"#hex",
+"undertone":"Warm | Cool | Neutral | Neutral-warm (olive)","undertoneNote":"1 sentence on the cues you used",
+"contrastLevel":"Low | Medium | High","contrastNote":"1 sentence: hair vs skin vs eyes, and what that means for colour strength",
+"seasonalPalette":"Spring | Summer | Autumn | Winter","seasonSubtype":"12-season name, e.g. Deep Autumn",
+"faceShape":"Oval | Round | Square | Heart | Diamond | Oblong | Rectangle","facialFeatures":"2 sentences",
+"bodyShape":"neutral descriptive label","bodyProportions":"2 neutral sentences",
+"bestColors":[{"name":"","hex":"#hex","reason":""}],
+"neutrals":[{"name":"","hex":"#hex","reason":""}],
+"avoidColors":[{"name":"","hex":"#hex","reason":"","workaround":"how it can still be worn, e.g. lower half or small accent"}],
+"metals":{"best":"e.g. Gold & antique gold","note":"1 sentence"},
+"leatherShoes":{"colors":"e.g. Tan, cognac, dark brown","note":"1 sentence, including shoe styles that suit their style preference"},
+"accessoryTips":["","",""],
+"bodyStyleTips":["","","",""],"faceStyleTips":["","",""],"bestFits":["","","",""],
+"patternsTextures":"","necklines":"",
+"grooming":{"haircut":"","haircutReason":"","beard":null,"beardReason":null,"moustache":null,"moustacheReason":null,"groomingTips":["","",""]},
+"confidence":0}`;
+
+const SELF_TESTS = `<ul><li><b>Wrist veins</b>: green = warm, blue or purple = cool, mixed = neutral.</li><li><b>Gold vs silver</b> jewellery: which makes your skin look brighter?</li><li><b>Pure white vs off-white</b> near your face: which looks better?</li><li><b>Sun</b>: tan easily = warm or olive; burn first = cool.</li></ul>`;
+
 async function runAnalysis() {
   const photos = Object.values(S.photos).filter(Boolean);
   if(!photos.length) return;
+  saveAbout();
 
   document.getElementById('results-empty').style.display = 'none';
   document.getElementById('results-content').style.display = 'none';
@@ -704,6 +895,7 @@ async function runAnalysis() {
   document.getElementById('analyze-btn').disabled = true;
 
   const steps = ['ss1','ss2','ss3','ss4','ss5','ss6'];
+  steps.forEach(s=>{ const el=document.getElementById(s); if(el) el.classList.remove('active','done'); });
   let si = 0;
   const timer = setInterval(() => {
     if(si>0){ const p=document.getElementById(steps[si-1]); if(p){ p.classList.remove('active'); p.classList.add('done'); } }
@@ -712,28 +904,29 @@ async function runAnalysis() {
     if(si>steps.length) clearInterval(timer);
   }, 1000);
 
-  const content = [];
-  photos.forEach(b64 => {
-    const mt = b64.split(';')[0].split(':')[1] || 'image/jpeg';
-    content.push({ type:'image', source:{ type:'base64', media_type:mt, data:b64.split(',')[1] } });
-  });
-  const wardrobeSummary = S.wardrobe.length
-    ? `The client's current wardrobe (for style-aesthetic context only): ${S.wardrobe.map(i=>`${i.name} (${i.color||'—'}, ${i.category})`).join('; ')}.`
-    : `No wardrobe items on file yet — infer their style aesthetic from any clothing visible in the uploaded photos themselves.`;
+  const content = photos.map(b64 => ({ type:'image', source:{ type:'base64', media_type:b64.split(';')[0].split(':')[1]||'image/jpeg', data:b64.split(',')[1] } }));
+  const wardrobeNote = S.wardrobe.length
+    ? 'Use the wardrobe in the client file only to understand their style aesthetic.'
+    : 'No wardrobe on file yet: infer their style aesthetic from any clothing visible in the photos.';
+  content.push({ type:'text', text:`Analyse these ${photos.length} photo(s) of the client as a colour analyst and personal stylist. Look at skin, undertone cues, hair colour and texture, eye colour, face shape, jawline, proportions and any clothing visible. ${wardrobeNote}
 
-  content.push({ type:'text', text:`You are a world-class fashion stylist, colour analyst, body shape expert, and men's grooming consultant. Carefully analyse ALL provided photos — including hair texture/density, face shape, jawline, and any clothing visible in the photos. ${wardrobeSummary} Return ONLY a valid JSON object, no markdown fences, no explanation:
-{"skinTone":"descriptive name","undertone":"Warm or Cool or Neutral","faceShape":"Oval or Round or Square or Heart or Diamond or Oblong or Rectangle","bodyShape":"Hourglass or Pear or Apple or Rectangle or Inverted Triangle","facialFeatures":"2 sentence description","bodyProportions":"2 sentence description","skinHex":"#hex","bestColors":[{"name":"name","hex":"#hex","reason":"specific reason"},{"name":"name","hex":"#hex","reason":"reason"},{"name":"name","hex":"#hex","reason":"reason"},{"name":"name","hex":"#hex","reason":"reason"},{"name":"name","hex":"#hex","reason":"reason"},{"name":"name","hex":"#hex","reason":"reason"}],"avoidColors":[{"name":"name","hex":"#hex","reason":"reason"},{"name":"name","hex":"#hex","reason":"reason"},{"name":"name","hex":"#hex","reason":"reason"}],"bodyStyleTips":["tip1","tip2","tip3","tip4"],"faceStyleTips":["tip1","tip2","tip3"],"bestFits":["fit1","fit2","fit3","fit4"],"patternsTextures":"description","necklines":"description","seasonalPalette":"Spring or Summer or Autumn or Winter","grooming":{"haircut":"specific recommended haircut/hairstyle name","haircutReason":"1-2 sentences tying it to face shape, hair texture, and their clothing style","beard":"specific recommended beard style name, or 'Clean shaven' if that suits them better","beardReason":"1-2 sentences tying it to jawline/face shape and overall look","moustache":"specific recommendation — a standalone moustache style, 'Pair with the beard style above', or 'Not recommended' with why","moustacheReason":"1 sentence reason","groomingTips":["tip1","tip2","tip3"]},"confidence":0}` });
+Rules:
+- If lighting is not natural daylight, a filter looks likely, or there is no clear face shot, set "provisional": true, explain in photoQuality.note, and lower confidence.
+- Give 6-10 bestColors, 3-5 neutrals and 3-5 avoidColors, each with a short, specific reason and an accurate hex.
+- Describe the body neutrally. Never frame weight as a problem.
+- Haircut, shoe and accessory advice must fit their stated style preference; if none is stated, keep it gender-neutral.
+- Fill beard, beardReason, moustache and moustacheReason ONLY if facial-hair advice was requested; otherwise set them to null.
+
+Return this JSON:
+${ANALYSIS_SCHEMA}` });
 
   try {
-    const data = await callClaude({ model:'claude-sonnet-5', max_tokens:1800, messages:[{role:'user',content}] });
+    const data = await callClaude('analyze', [{role:'user',content}], aboutCtx()+'\n\n'+wardrobeCtx());
     clearInterval(timer);
     steps.forEach(s=>{ const el=document.getElementById(s); if(el){ el.classList.remove('active'); el.classList.add('done'); } });
-  let raw = data.content.map(b=>b.text||'').join('');
-const jsonMatch = raw.match(/\{[\s\S]*\}/);
-if(!jsonMatch) throw new Error('No JSON found in response');
-const profile = JSON.parse(jsonMatch[0]);
+    const profile = parseJSON(replyText(data), 'object');
     S.profile = profile;
-    localStorage.setItem('atelier_profile', JSON.stringify(profile));
+    persist('atelier_profile', profile);
     setTimeout(() => {
       document.getElementById('analyzing-state').style.display = 'none';
       showProfileResults(profile);
@@ -744,84 +937,108 @@ const profile = JSON.parse(jsonMatch[0]);
   } catch(err) {
     clearInterval(timer);
     document.getElementById('analyzing-state').style.display = 'none';
-    document.getElementById('results-content').innerHTML = `<div style="padding:20px;color:var(--rose);font-size:13px;line-height:1.7">Analysis failed: ${err.message}<br><small style="color:var(--muted)">Check server configuration and try again.</small></div>`;
+    document.getElementById('results-content').innerHTML = `<div style="padding:20px;color:var(--rose);font-size:13px;line-height:1.7">Analysis failed: ${esc(err.message)}<br><small style="color:var(--muted)">Check server configuration and try again.</small></div>`;
     document.getElementById('results-content').style.display = 'block';
     document.getElementById('analyze-btn').disabled = false;
   }
 }
 
+function colourChips(list){
+  return (list||[]).map(c=>`<div class="pal-chip"><div class="pal-swatch" style="background:${safeHex(c.hex)}" title="${esc(c.reason)}"></div><div class="pal-name">${esc(c.name)}</div></div>`).join('');
+}
+
 function showProfileResults(p) {
+  const g = p.grooming || {};
+  const season = p.seasonSubtype || p.seasonalPalette;
+  const conf = Math.max(0, Math.min(100, Number(p.confidence) || 0));
+  const pq = p.photoQuality || {};
+  const pair = (val, desc) => val ? `<div class="rs-value" style="margin-bottom:2px">${esc(val)}</div><div class="rs-desc" style="margin-bottom:10px">${esc(desc||'')}</div>` : '';
+  const strong = v => `<strong style="color:var(--gold2)">${esc(v)}</strong>`;
+  const provisional = p.provisional
+    ? `<div class="note-box">${strong('Provisional read.')} ${esc(pq.note || 'Photo lighting was not ideal, so undertone may be off.')} Re-shoot in daylight with no filter, or check yourself:${SELF_TESTS}</div>` : '';
+  const avoidNotes = (p.avoidColors||[]).filter(c=>c.workaround).map(c=>`<div class="avoid-note">${strong(c.name)}: ${esc(c.reason||'')}${c.reason?' ':''}<em>${esc(c.workaround)}</em></div>`).join('');
+
   document.getElementById('results-empty').style.display = 'none';
   document.getElementById('results-content').style.display = 'block';
   document.getElementById('results-content').innerHTML = `
     <div class="result-section">
-      <div class="rs-label">Skin Analysis</div>
-      <div class="rs-value">${p.skinTone}</div>
-      <div class="rs-desc">Undertone: <strong style="color:var(--gold2)">${p.undertone}</strong>${p.seasonalPalette?` · Season: <strong style="color:var(--gold2)">${p.seasonalPalette}</strong>`:''}</div>
+      <div class="rs-label">Skin &amp; Colour Profile</div>
+      <div class="rs-value">${esc(p.skinTone)}${p.skinDepth?` · ${esc(p.skinDepth)}`:''}</div>
+      <div class="rs-desc">Undertone: ${strong(p.undertone)}${p.contrastLevel?` · Contrast: ${strong(p.contrastLevel)}`:''}${season?` · Season: ${strong(season)}`:''}</div>
+      ${p.undertoneNote?`<div class="rs-desc" style="margin-top:6px">${esc(p.undertoneNote)}</div>`:''}
+      ${p.contrastNote?`<div class="rs-desc" style="margin-top:4px">${esc(p.contrastNote)}</div>`:''}
       <div style="display:flex;align-items:center;gap:10px;margin-top:10px">
-        <div style="width:32px;height:32px;border-radius:50%;background:${p.skinHex};border:1.5px solid rgba(255,255,255,0.1)"></div>
+        <div style="width:32px;height:32px;border-radius:50%;background:${safeHex(p.skinHex)};border:1.5px solid rgba(255,255,255,0.1)"></div>
         <div style="font-size:11px;color:var(--muted)">Approximate skin tone</div>
       </div>
-    </div>
-    <div class="result-section">
-      <div class="rs-label">Face Shape</div>
-      <div class="rs-value">${p.faceShape}</div>
-      <div class="rs-desc">${p.facialFeatures}</div>
-    </div>
-    <div class="result-section">
-      <div class="rs-label">Hair, Beard & Moustache</div>
-      ${p.grooming ? `
-      <div class="rs-value" style="margin-bottom:2px">${p.grooming.haircut||'—'}</div>
-      <div class="rs-desc" style="margin-bottom:10px">${p.grooming.haircutReason||''}</div>
-      <div class="rs-value" style="margin-bottom:2px">${p.grooming.beard||'—'}</div>
-      <div class="rs-desc" style="margin-bottom:10px">${p.grooming.beardReason||''}</div>
-      <div class="rs-value" style="margin-bottom:2px">${p.grooming.moustache||'—'}</div>
-      <div class="rs-desc">${p.grooming.moustacheReason||''}</div>
-      ` : `<div class="rs-desc">Re-run analysis to get haircut, beard & moustache recommendations.</div>`}
-    </div>
-    <div class="result-section">
-      <div class="rs-label">Body Shape</div>
-      <div class="rs-value">${p.bodyShape}</div>
-      <div class="rs-desc">${p.bodyProportions}</div>
+      ${provisional}
     </div>
     <div class="result-section">
       <div class="rs-label">Your Best Colours</div>
-      <div class="palette-display">${(p.bestColors||[]).map(c=>`<div class="pal-chip"><div class="pal-swatch" style="background:${c.hex}" title="${c.reason}"></div><div class="pal-name">${c.name}</div></div>`).join('')}</div>
+      <div class="palette-display">${colourChips(p.bestColors)}</div>
+    </div>
+    ${(p.neutrals||[]).length?`<div class="result-section">
+      <div class="rs-label">Your Neutrals</div>
+      <div class="palette-display">${colourChips(p.neutrals)}</div>
+    </div>`:''}
+    <div class="result-section">
+      <div class="rs-label">Avoid Near Your Face</div>
+      <div class="avoid-chips">${(p.avoidColors||[]).map(c=>`<div class="avoid-chip"><div class="avoid-dot" style="background:${safeHex(c.hex)}"></div><div class="avoid-label">${esc(c.name)}</div></div>`).join('')}</div>
+      ${avoidNotes}
+    </div>
+    ${(p.metals||p.leatherShoes)?`<div class="result-section">
+      <div class="rs-label">Metals, Leather &amp; Shoes</div>
+      ${pair(p.metals&&p.metals.best, p.metals&&p.metals.note)}
+      ${pair(p.leatherShoes&&p.leatherShoes.colors, p.leatherShoes&&p.leatherShoes.note)}
+    </div>`:''}
+    <div class="result-section">
+      <div class="rs-label">Face Shape</div>
+      <div class="rs-value">${esc(p.faceShape)}</div>
+      <div class="rs-desc">${esc(p.facialFeatures)}</div>
     </div>
     <div class="result-section">
-      <div class="rs-label">Colours to Avoid</div>
-      <div class="avoid-chips">${(p.avoidColors||[]).map(c=>`<div class="avoid-chip"><div class="avoid-dot" style="background:${c.hex}"></div><div class="avoid-label">${c.name}</div></div>`).join('')}</div>
+      <div class="rs-label">${g.beard||g.moustache?'Hair, Beard &amp; Moustache':'Hair'}</div>
+      ${g.haircut ? pair(g.haircut, g.haircutReason) + pair(g.beard, g.beardReason) + pair(g.moustache, g.moustacheReason)
+        : `<div class="rs-desc">Re-run analysis to get hair recommendations.</div>`}
     </div>
     <div class="result-section">
-      <div class="rs-label">Necklines & Patterns</div>
-      <div class="rs-desc" style="margin-bottom:6px">${p.necklines||'—'}</div>
-      <div class="rs-desc">${p.patternsTextures||'—'}</div>
+      <div class="rs-label">Body &amp; Proportions</div>
+      <div class="rs-value">${esc(p.bodyShape)}</div>
+      <div class="rs-desc">${esc(p.bodyProportions)}</div>
     </div>
     <div class="result-section">
-      <div class="rs-label">Confidence · ${S.photoCount} photo${S.photoCount>1?'s':''}</div>
-      <div style="font-size:12px;color:var(--muted2)">${p.confidence}%</div>
+      <div class="rs-label">Necklines &amp; Patterns</div>
+      <div class="rs-desc" style="margin-bottom:6px">${esc(p.necklines||'—')}</div>
+      <div class="rs-desc">${esc(p.patternsTextures||'—')}</div>
+    </div>
+    <div class="result-section">
+      <div class="rs-label">Confidence · ${S.photoCount} photo${S.photoCount===1?'':'s'}${p.provisional?' · provisional':''}</div>
+      <div style="font-size:12px;color:var(--muted2)">${conf}%</div>
       <div class="score-bar"><div class="score-fill" style="width:0%" id="conf-fill"></div></div>
     </div>`;
-  setTimeout(()=>{ const f=document.getElementById('conf-fill'); if(f) f.style.width=p.confidence+'%'; },100);
+  setTimeout(()=>{ const f=document.getElementById('conf-fill'); if(f) f.style.width=conf+'%'; },100);
 
   document.getElementById('profile-cards').innerHTML = [
     {label:'Best Fits & Silhouettes',items:p.bestFits},
-    {label:'Body Shape Style Tips',items:p.bodyStyleTips},
+    {label:'Proportion Tips',items:p.bodyStyleTips},
     {label:'Face Shape Tips',items:p.faceStyleTips},
-    {label:'Grooming Recommendations',items:(p.grooming&&p.grooming.groomingTips)||[]},
-  ].map(c=>`<div class="pscard"><div class="psc-label">${c.label}</div>${(c.items||[]).map(i=>`<div class="psc-item">${i}</div>`).join('')||'<div class="psc-item" style="border-color:var(--muted);color:var(--muted)">Re-run analysis for grooming tips</div>'}</div>`).join('');
+    {label:'Accessories',items:p.accessoryTips},
+    {label:'Grooming',items:g.groomingTips},
+  ].filter(c=>(c.items||[]).length)
+   .map(c=>`<div class="pscard"><div class="psc-label">${esc(c.label)}</div>${c.items.map(i=>`<div class="psc-item">${esc(i)}</div>`).join('')}</div>`).join('');
   document.getElementById('profile-summary').style.display = 'block';
   document.getElementById('analyze-btn').disabled = false;
 }
 
 function updateSideProfile(p) {
-  document.getElementById('profile-mini').innerHTML = `
-    <div class="pm-row"><span class="pm-key">Status</span><span class="pm-val sage">Analysed ✓</span></div>
-    <div class="pm-row"><span class="pm-key">Skin Tone</span><span class="pm-val gold">${p.skinTone}</span></div>
-    <div class="pm-row" style="margin-top:5px"><span class="pm-key">Undertone</span><span class="pm-val">${p.undertone}</span></div>
-    <div class="pm-row" style="margin-top:5px"><span class="pm-key">Face Shape</span><span class="pm-val">${p.faceShape}</span></div>
-    <div class="pm-row" style="margin-top:5px"><span class="pm-key">Body Shape</span><span class="pm-val">${p.bodyShape}</span></div>`;
-  document.getElementById('side-palette').innerHTML = (p.bestColors||[]).map(c=>`<div title="${c.name}: ${c.reason}" style="width:26px;height:26px;border-radius:3px;background:${c.hex};border:0.5px solid rgba(255,255,255,0.08);cursor:pointer;display:inline-block;margin:2px;transition:transform 0.15s" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'"></div>`).join('');
+  const row = (k,v,cls='') => `<div class="pm-row" style="margin-top:5px"><span class="pm-key">${k}</span><span class="pm-val ${cls}">${esc(v||'—')}</span></div>`;
+  document.getElementById('profile-mini').innerHTML =
+    `<div class="pm-row"><span class="pm-key">Status</span><span class="pm-val sage">${p.provisional?'Analysed (provisional)':'Analysed ✓'}</span></div>`
+    + row('Skin Tone', p.skinTone, 'gold') + row('Undertone', p.undertone) + row('Contrast', p.contrastLevel)
+    + row('Season', p.seasonSubtype||p.seasonalPalette) + row('Face Shape', p.faceShape) + row('Body', p.bodyShape);
+  const swatch = c => `<div title="${esc(c.name)}: ${esc(c.reason)}" style="width:26px;height:26px;border-radius:3px;background:${safeHex(c.hex)};border:0.5px solid rgba(255,255,255,0.08);cursor:pointer;display:inline-block;margin:2px;transition:transform 0.15s" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'"></div>`;
+  document.getElementById('side-palette').innerHTML = (p.bestColors||[]).map(swatch).join('')
+    + ((p.neutrals||[]).length ? `<div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:10px 0 4px">Neutrals</div>${p.neutrals.map(swatch).join('')}` : '');
 }
 
 // ── WARDROBE ──
@@ -844,26 +1061,30 @@ async function analyzeClothingItem(b64, name, overrides={}) {
   tempDiv.innerHTML = `<div class="wcard-img" style="background:var(--ink3)"><div class="analyzing-item"><div class="analyzing-item-ring"></div></div></div><div class="wcard-info"><div class="wcard-name" style="color:var(--muted)">Analysing…</div><div class="wcard-meta">AI matching</div></div>`;
   grid.insertBefore(tempDiv, grid.firstChild.nextSibling);
 
-  const profileCtx = S.profile ? `User: ${S.profile.skinTone} skin, ${S.profile.undertone} undertone, ${S.profile.bodyShape} body, ${S.profile.faceShape} face.` : '';
+  const p = S.profile;
+  const profileBrief = p
+    ? `Client: ${p.undertone} undertone, ${p.contrastLevel||'unknown'} contrast, ${p.seasonSubtype||p.seasonalPalette||'unknown season'}; best colours ${(p.bestColors||[]).map(c=>c.name).join(', ')}; neutrals ${(p.neutrals||[]).map(c=>c.name).join(', ')}; avoid near face ${(p.avoidColors||[]).map(c=>c.name).join(', ')}.`
+    : 'No colour profile yet: score on general versatility.';
   let item;
 
   if(b64) {
     const mt = b64.split(';')[0].split(':')[1]||'image/jpeg';
     const content = [
       { type:'image', source:{ type:'base64', media_type:mt, data:b64.split(',')[1] } },
-      { type:'text', text:`Analyse this clothing item. ${profileCtx} Return ONLY valid JSON (no markdown): {"name":"${name||'item'}","category":"tops or bottoms or outerwear or shoes or accessories","color":"color name","colorHex":"#hex","occasions":["casual","business","formal","evening","date","ethnic"],"matchScore":0-100,"matchReason":"1 sentence","emoji":"single emoji","season":"all or summer or winter or transitional"}` }
+      { type:'text', text:`Identify this clothing item and score how well it suits the client: its colour against their palette (a shade to avoid near the face scores better as a bottom or shoe), versatility, and fit with their style and climate. ${profileBrief}
+Return this JSON: {"name":${JSON.stringify(name||'item')},"category":"tops | bottoms | outerwear | shoes | accessories","color":"specific colour name","colorHex":"#hex","fabric":"best guess","occasions":["pick any of: casual, business, formal, evening, date, ethnic, wedding, festive, travel"],"matchScore":0,"matchReason":"1 sentence: why it does or doesn't flatter, and how to wear it if it doesn't","emoji":"single emoji","season":"all | summer | winter | transitional"}` }
     ];
     try {
-      const data = await callClaude({ model:'claude-sonnet-5', max_tokens:300, messages:[{role:'user',content}] });
-     let raw = data.content.map(b=>b.text||'').join('');
-const jsonMatch = raw.match(/\{[\s\S]*\}/);
-if(!jsonMatch) throw new Error('No JSON found');
-item = JSON.parse(jsonMatch[0]);
+      const data = await callClaude('item', [{role:'user',content}], aboutCtx());
+      item = parseJSON(replyText(data), 'object');
     } catch(e) { item = null; }
   }
 
   if(!item) item = { name:overrides.name||name||'New Item', category:overrides.cat||'tops', color:overrides.color||'Unknown', colorHex:'#888', occasions:['casual'], matchScore:70, matchReason:'Manual entry', emoji:'👔', season:'all' };
-  Object.assign(item, { img:b64, worn:0, id:Date.now()+Math.random(), ...overrides });
+  // Only apply fields the user actually filled in, so blanks don't wipe what the AI detected
+  const given = Object.fromEntries(Object.entries(overrides).filter(([,v])=>v!==undefined && v!==''));
+  Object.assign(item, { img:b64, worn:0, id:Date.now()+Math.random(), ...given });
+  delete item.cat;
   S.wardrobe.push(item);
   saveWardrobe();
   document.getElementById(tempId)?.remove();
@@ -875,23 +1096,24 @@ item = JSON.parse(jsonMatch[0]);
 function renderWardrobe(filter) {
   const grid = document.getElementById('wardrobe-grid');
   const pending = Array.from(grid.querySelectorAll('[id^="temp-"]'));
-  let items = filter==='all'?S.wardrobe:filter==='unworn'?S.wardrobe.filter(i=>i.worn===0):S.wardrobe.filter(i=>i.category===filter);
+  let items = filter==='all'?S.wardrobe:filter==='unworn'?S.wardrobe.filter(i=>(i.worn||0)===0):S.wardrobe.filter(i=>i.category===filter);
   grid.innerHTML = `<div class="add-wcard" onclick="document.getElementById('fi-wardrobe').click()"><div class="add-icon">+</div><div class="add-label">Add Clothing</div></div>`;
   pending.forEach(p=>grid.appendChild(p));
   items.forEach(item => {
-    const score=item.matchScore||70;
+    const score=Math.max(0,Math.min(100,Number(item.matchScore)||70));
     const bc=score>=85?'#5C8A6E':score>=70?'#BFA054':'#A85C5C';
+    const hex=safeHex(item.colorHex);
     const div=document.createElement('div');
     div.className='wcard';
     div.title=item.matchReason||'';
-    div.innerHTML=`<div class="wcard-actions"><div class="wca-btn" title="Edit" onclick="editWardrobeItem(${item.id},event)">✎</div><div class="wca-btn" title="Delete" onclick="deleteWardrobeItem(${item.id},event)">✕</div></div><div class="wcard-img" style="background:${item.colorHex||'#888'}22">${item.img?`<img src="${item.img}" alt="${item.name}">`:`<span style="font-size:32px">${item.emoji||'👔'}</span>`}${item.worn>0?`<div class="worn-pill">Worn ${item.worn}×</div>`:''}</div><div class="wcard-info"><div class="wcard-name">${item.name}</div><div class="wcard-meta">${item.color||''} · ${item.category}</div><div class="ai-match-bar"><div class="ai-match-fill" style="width:${score}%;background:${bc}"></div></div><div style="font-size:9px;color:var(--muted);margin-top:2px">AI Match: ${score}%</div></div>`;
+    div.innerHTML=`<div class="wcard-actions"><div class="wca-btn" title="Edit" onclick="editWardrobeItem(${Number(item.id)},event)">✎</div><div class="wca-btn" title="Delete" onclick="deleteWardrobeItem(${Number(item.id)},event)">✕</div></div><div class="wcard-img" style="background:${hex}22">${item.img?`<img src="${esc(item.img)}" alt="${esc(item.name)}">`:`<span style="font-size:32px">${esc(item.emoji||'👔')}</span>`}${item.worn>0?`<div class="worn-pill">Worn ${Number(item.worn)}×</div>`:''}</div><div class="wcard-info"><div class="wcard-name">${esc(item.name)}</div><div class="wcard-meta">${esc(item.color||'')} · ${esc(item.category)}</div><div class="ai-match-bar"><div class="ai-match-fill" style="width:${score}%;background:${bc}"></div></div><div style="font-size:9px;color:var(--muted);margin-top:2px">AI Match: ${score}%</div></div>`;
     grid.appendChild(div);
   });
-  document.getElementById('wardrobe-sub').textContent = `${S.wardrobe.length} pieces · ${S.wardrobe.filter(i=>i.worn===0).length} unworn`;
+  document.getElementById('wardrobe-sub').textContent = `${S.wardrobe.length} pieces · ${S.wardrobe.filter(i=>(i.worn||0)===0).length} unworn`;
 }
 
 function filterW(btn,f){ document.querySelectorAll('.wfbtn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderWardrobe(f); }
-function saveWardrobe(){ try{ localStorage.setItem('atelier_wardrobe',JSON.stringify(S.wardrobe)); }catch(e){} }
+function saveWardrobe(){ persist('atelier_wardrobe', S.wardrobe); }
 
 // ── OUTFITS ──
 let currentFilter='all';
@@ -917,35 +1139,55 @@ async function generateAIOutfits() {
   const btn=document.getElementById('gen-outfits-btn');
   btn.disabled=true;
   btn.innerHTML=`<span class="mini-ring"></span> Styling your wardrobe…`;
-  const items=S.wardrobe.map(i=>({id:i.id,name:i.name,category:i.category,color:i.color,colorHex:i.colorHex,occasions:i.occasions,matchScore:i.matchScore}));
-  const profileCtx=S.profile?`Client profile — Skin tone: ${S.profile.skinTone} (${S.profile.undertone} undertone), Face shape: ${S.profile.faceShape}, Body shape: ${S.profile.bodyProportions||S.profile.bodyShape}, Best colours: ${(S.profile.bestColors||[]).map(c=>c.name).join(', ')}, Best fits: ${(S.profile.bestFits||[]).join('; ')}.`:'No photo analysis on file — style generically for the pieces given.';
-  const prompt=`You are a luxury fashion stylist building real outfit combinations from a client's ACTUAL wardrobe (not generic advice).\n\n${profileCtx}\n\nWARDROBE ITEMS (JSON): ${JSON.stringify(items)}\n\nCreate up to 10 genuinely well-considered outfit combinations. Each outfit MUST combine 2-4 real items from the wardrobe above by their exact "id" values — do not invent items. Prioritise combinations that make real colour-theory and occasion sense, and that flatter the client's profile where relevant. Only combine items that could plausibly be worn together for one occasion (don't mix ethnic wear with business separates, etc). If the wardrobe genuinely doesn't support a full outfit (e.g. no bottoms at all), return fewer, honest combinations rather than padding.\n\nReturn ONLY valid JSON, no markdown fences, no explanation:\n[{"name":"short evocative outfit name","occ":"casual|business|formal|evening|date|ethnic","itemIds":[id,id],"score":0-100,"tags":["tag1","tag2"],"desc":"1 sentence on the combo and why it works for this client"}]`;
+  // Short ids: the real ids are long floats the model can mangle when it copies them back.
+  const ref={};
+  const items=S.wardrobe.map((i,n)=>{ const key='i'+(n+1); ref[key]=i; return { id:key, name:i.name, category:i.category, color:i.color, fabric:i.fabric, occasions:i.occasions, matchScore:i.matchScore, timesWorn:i.worn||0 }; });
+  const prompt=`Build outfits from the client's ACTUAL wardrobe below. Never present an item as owned unless it is in this list.
+
+WARDROBE ITEMS (JSON): ${JSON.stringify(items)}
+
+Create up to 10 outfits. For each:
+- Use 2-5 real items by their exact "id" values.
+- Fill the full formula: top, bottom, layer, shoes, accessories. For each slot write the wardrobe item's name if it comes from the wardrobe; if the wardrobe lacks it, write "Add: <specific piece with shade>" (e.g. "Add: tan leather loafers"); if the slot isn't needed, write "—".
+- Apply 60-30-10 and give the split with named shades.
+- Keep each outfit to one occasion. Don't mix ethnic pieces with business separates unless it's a deliberate Indo-western look.
+- Prefer the client's best colours near the face, and give rarely worn pieces a chance.
+- Cover the occasions in the client file, including Indian functions (haldi, mehendi, sangeet, wedding) and festivals where relevant.
+If the wardrobe can't support a full outfit, return fewer honest outfits rather than padding.
+
+Also list up to 5 gaps: the missing pieces that would unlock the most new outfits, most versatile first, each in a shade from their palette.
+
+Return this JSON:
+{"outfits":[{"name":"short evocative name","occ":"casual|business|formal|evening|date|ethnic|haldi|mehendi|sangeet|wedding|festive|travel","itemIds":["i1","i2"],"score":0,"tags":["tag","tag"],"formula":{"top":"","bottom":"","layer":"","shoes":"","accessories":""},"colorSplit":"60% … · 30% … · 10% …","why":"1 sentence on why it works for this client"}],"gaps":[{"item":"specific piece and shade","why":"what it unlocks"}]}`;
 
   try {
-    const data=await callClaude({ model:'claude-sonnet-5', max_tokens:2000, messages:[{role:'user',content:prompt}] });
-    let raw=data.content.map(b=>b.text||'').join('');
-    const jsonMatch=raw.match(/\[[\s\S]*\]/);
-    if(!jsonMatch) throw new Error('No JSON array found in response');
-    const parsed=JSON.parse(jsonMatch[0]);
-    const byId={}; S.wardrobe.forEach(i=>byId[i.id]=i);
-    const outfits=parsed.map(o=>{
-      const realItems=(o.itemIds||[]).map(id=>byId[id]).filter(Boolean);
+    const data=await callClaude('outfits', [{role:'user',content:prompt}], aboutCtx()+'\n\n'+profileCtx());
+    const raw=replyText(data);
+    let parsed;
+    try { parsed=parseJSON(raw,'object'); } catch(e) { parsed={ outfits:parseJSON(raw,'array') }; }
+    const list=Array.isArray(parsed)?parsed:(parsed.outfits||[]);
+    const outfits=list.map(o=>{
+      const realItems=(o.itemIds||[]).map(id=>ref[id]).filter(Boolean);
       if(!realItems.length) return null;
       return {
-        name:o.name||realItems.map(i=>i.name).join(' + '),
-        occ:o.occ||'casual',
+        name:String(o.name||realItems.map(i=>i.name).join(' + ')),
+        occ:String(o.occ||'casual').toLowerCase(),
         score:typeof o.score==='number'?o.score:85,
-        tags:o.tags&&o.tags.length?o.tags:[o.occ||'Casual'],
-        desc:o.desc||realItems.map(i=>i.name).join(' · '),
-        colors:realItems.map(i=>i.colorHex||'#888'),
+        tags:Array.isArray(o.tags)&&o.tags.length?o.tags:[o.occ||'Casual'],
+        formula:o.formula&&typeof o.formula==='object'?o.formula:null,
+        colorSplit:o.colorSplit||'',
+        desc:o.why||o.desc||realItems.map(i=>i.name).join(' · '),
+        colors:realItems.map(i=>safeHex(i.colorHex)),
         itemIds:realItems.map(i=>i.id),
       };
     }).filter(Boolean);
     if(!outfits.length) throw new Error('AI returned no valid combinations from your wardrobe');
     S.aiOutfits=outfits;
     S.aiOutfitsKey=wardrobeKey();
-    localStorage.setItem('atelier_ai_outfits',JSON.stringify(outfits));
-    localStorage.setItem('atelier_ai_outfits_key',S.aiOutfitsKey);
+    S.outfitGaps=Array.isArray(parsed.gaps)?parsed.gaps.slice(0,5):[];
+    persist('atelier_ai_outfits',outfits);
+    persist('atelier_ai_outfits_key',S.aiOutfitsKey);
+    persist('atelier_outfit_gaps',S.outfitGaps);
     renderOutfits(currentFilter);
     showToast(`Generated ${outfits.length} outfit${outfits.length===1?'':'s'} from your wardrobe`);
   } catch(err) {
@@ -962,13 +1204,21 @@ function getOutfitSource() {
 }
 
 function isWornToday(name){ const t=todayISO(); return S.wornLog.some(l=>l.name===name && l.date===t); }
-function todayISO(){ return new Date().toISOString().slice(0,10); }
+// Local calendar date (toISOString is UTC, which put late-night and early-morning logs on the wrong day)
+function todayISO(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+
+const OCC_GROUPS = {
+  wedding: ['wedding','sangeet','haldi','mehendi','reception'],
+  festive: ['festive','diwali','eid','navratri','onam','holi','christmas'],
+};
+function matchesOcc(o, f){ return f==='all' || (OCC_GROUPS[f]||[f]).includes(String(o.occ||'').toLowerCase()); }
 
 function renderOutfits(filter) {
   currentFilter=filter;
   const grid=document.getElementById('outfit-grid');
   const genBtn=document.getElementById('gen-outfits-btn');
   const note=document.getElementById('outfit-source-note');
+  const gapsEl=document.getElementById('outfit-gaps');
   const { list:src, mode } = getOutfitSource();
   currentOutfitSrc=src;
 
@@ -979,36 +1229,49 @@ function renderOutfits(filter) {
     genBtn.style.display='flex';
     genBtn.disabled=false;
     genBtn.innerHTML = mode==='ai' ? '✦ Regenerate AI Outfits' : '✦ Generate AI Outfits From My Wardrobe';
-    note.textContent = mode==='ai' ? `${src.length} outfit${src.length===1?'':'s'} styled by Claude from your wardrobe` : 'Showing basic pairings · tap Generate for real AI-styled combinations';
+    note.textContent = mode==='ai' ? `${src.length} outfit${src.length===1?'':'s'} styled by Claude from your wardrobe` : 'Showing basic pairings · tap Generate for full AI-styled outfits';
   }
 
-  const all=filter==='all'?src:src.filter(o=>o.occ===filter);
+  const gaps = mode==='ai' ? (S.outfitGaps||[]) : [];
+  gapsEl.style.display = gaps.length ? 'block' : 'none';
+  gapsEl.innerHTML = gaps.length ? `<div class="psc-label">Pieces that would unlock more outfits</div>${gaps.map(g=>`<div class="psc-item"><strong style="color:var(--gold2)">${esc(g.item)}</strong>${g.why?` — ${esc(g.why)}`:''}</div>`).join('')}` : '';
+
+  const all=src.filter(o=>matchesOcc(o,filter));
   if(!all.length){ grid.innerHTML=`<div style="font-size:13px;color:var(--muted);padding:20px">No outfits for this occasion. Add more wardrobe items or select a different filter.</div>`; return; }
-  grid.innerHTML=all.map((o)=>{
+  grid.innerHTML=all.map(o=>{
+    const i=src.indexOf(o);
     const worn=isWornToday(o.name);
-    const safeName=o.name.replace(/'/g,"\\'").replace(/"/g,'&quot;');
-    const askText=`Tell me more about this outfit: ${o.name} — ${o.desc||o.tags.join(', ')}`.replace(/'/g,"\\'");
     const canTryOn = !!(findTryonApparelImg(o) && personPhotoForTryOn());
-    return `<div class="ocard ${worn?'worn':''}"><div class="ocard-colors">${o.colors.map(c=>`<div class="color-bar" style="background:${c}"></div>`).join('')}</div><div class="ocard-body"><div class="ocard-name">${o.name}</div><div class="ocard-desc">${o.desc||''}</div><div class="ocard-tags">${o.tags.map(t=>`<span class="otag otag-gold">${t}</span>`).join('')}${worn?'<span class="otag otag-rose">Worn Today</span>':''}</div><div class="match-row"><div class="match-label">AI Match</div><div class="match-pct">${o.score}%</div></div><div class="ocard-btns">${canTryOn?`<button class="ocbtn" onclick="tryOnOutfit('${safeName}')">👕 Try It On</button>`:''}<button class="ocbtn" onclick="toggleWorn('${safeName}')">${worn?'Unmark':'Mark Worn'}</button><button class="ocbtn primary" onclick="qsend('${askText}')">Ask AI ↗</button></div></div></div>`;
+    const f=o.formula;
+    const formula = f ? `<div class="formula">${['top','bottom','layer','shoes','accessories'].filter(k=>f[k]&&String(f[k]).trim()!=='—').map(k=>`<div class="formula-row"><div class="formula-k">${k}</div><div class="formula-v ${/^add:/i.test(String(f[k]).trim())?'gap':''}">${esc(f[k])}</div></div>`).join('')}</div>` : '';
+    return `<div class="ocard ${worn?'worn':''}"><div class="ocard-colors">${(o.colors||[]).map(c=>`<div class="color-bar" style="background:${safeHex(c)}"></div>`).join('')}</div><div class="ocard-body"><div class="ocard-name">${esc(o.name)}</div>${formula}${o.colorSplit?`<div class="ocard-split">${esc(o.colorSplit)}</div>`:''}<div class="${f?'ocard-why':'ocard-desc'}">${esc(o.desc||'')}</div><div class="ocard-tags">${(o.tags||[]).map(t=>`<span class="otag otag-gold">${esc(t)}</span>`).join('')}${worn?'<span class="otag otag-rose">Worn Today</span>':''}</div><div class="match-row"><div class="match-label">AI Match</div><div class="match-pct">${Number(o.score)||0}%</div></div><div class="ocard-btns">${canTryOn?`<button class="ocbtn" onclick="tryOnOutfit(${i})">👕 Try It On</button>`:''}<button class="ocbtn" onclick="toggleWorn(${i})">${worn?'Unmark':'Mark Worn'}</button><button class="ocbtn primary" onclick="askOutfit(${i})">Ask AI ↗</button></div></div></div>`;
   }).join('');
 }
 
 function filterO(btn,f){ document.querySelectorAll('.occbtn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderOutfits(f); }
 
-function toggleWorn(name){
-  const o=currentOutfitSrc.find(x=>x.name===name); if(!o) return;
+function askOutfit(i){
+  const o=currentOutfitSrc[i]; if(!o) return;
+  const f=o.formula;
+  const detail=f?Object.entries(f).filter(([,v])=>v&&v!=='—').map(([k,v])=>`${k}: ${v}`).join('; '):(o.desc||(o.tags||[]).join(', '));
+  qsend(`Tell me more about this outfit: ${o.name} (${detail}). How should I wear it, and what would make it even better for me?`);
+}
+
+function toggleWorn(i){
+  const o=currentOutfitSrc[i]; if(!o) return;
+  const name=o.name;
   const t=todayISO();
   if(isWornToday(name)){
     // remove today's log entry for this outfit and roll back item worn counts
     const idx=S.wornLog.findIndex(l=>l.name===name && l.date===t);
     if(idx>-1){
       const entry=S.wornLog[idx];
-      (entry.itemIds||[]).forEach(id=>{ const item=S.wardrobe.find(i=>i.id===id); if(item && item.worn>0) item.worn--; });
+      (entry.itemIds||[]).forEach(id=>{ const item=S.wardrobe.find(it=>it.id===id); if(item && item.worn>0) item.worn--; });
       S.wornLog.splice(idx,1);
     }
   } else {
     S.wornLog.unshift({ date:t, ts:Date.now(), name:o.name, colors:o.colors, occ:o.occ, score:o.score, itemIds:o.itemIds||[] });
-    (o.itemIds||[]).forEach(id=>{ const item=S.wardrobe.find(i=>i.id===id); if(item) item.worn=(item.worn||0)+1; });
+    (o.itemIds||[]).forEach(id=>{ const item=S.wardrobe.find(it=>it.id===id); if(item) item.worn=(item.worn||0)+1; });
   }
   saveWardrobe();
   saveWornLog();
@@ -1017,12 +1280,12 @@ function toggleWorn(name){
   if(document.getElementById('page-tracker').classList.contains('active')) renderTracker();
 }
 
-function saveWornLog(){ try{ localStorage.setItem('atelier_wornlog',JSON.stringify(S.wornLog)); }catch(e){} }
+function saveWornLog(){ persist('atelier_wornlog', S.wornLog); }
 
 // ── VIRTUAL TRY-ON (api4.ai free demo endpoint via /api/tryon) ──
 function personPhotoForTryOn(){
   // Prefer a clean front-facing shot; fall back to full-body
-  return S.photos.front || S.photos.full || (S.profile && S.profile._sourcePhoto) || null;
+  return S.photos.front || S.photos.full || null;
 }
 
 function findTryonItems(o){
@@ -1043,8 +1306,8 @@ function findTryonApparelImg(o){
   return items.length ? items[0].img : null;
 }
 
-async function tryOnOutfit(name){
-  const o=currentOutfitSrc.find(x=>x.name===name); if(!o) return;
+async function tryOnOutfit(i){
+  const o=currentOutfitSrc[i]; if(!o) return;
   const personImage=personPhotoForTryOn();
   const items=findTryonItems(o);
   const modalBg=document.getElementById('tryon-modal-bg');
@@ -1065,9 +1328,9 @@ async function tryOnOutfit(name){
   const failed=[];
   const succeeded=[];
 
-  for(let i=0;i<items.length;i++){
-    const step=items[i];
-    body.innerHTML=`<div class="analyzing-state" style="padding:20px"><div class="scan-ring"></div><div style="font-size:12px;color:var(--muted);letter-spacing:1px;text-align:center">Adding ${step.label} (${i+1}/${items.length})…</div></div>`;
+  for(let n=0;n<items.length;n++){
+    const step=items[n];
+    body.innerHTML=`<div class="analyzing-state" style="padding:20px"><div class="scan-ring"></div><div style="font-size:12px;color:var(--muted);letter-spacing:1px;text-align:center">Adding ${esc(step.label)} (${n+1}/${items.length})…</div></div>`;
     try {
       const res=await fetch('/api/tryon',{ method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ personImage:current, apparelImage:step.img }) });
       const data=await res.json();
@@ -1080,12 +1343,12 @@ async function tryOnOutfit(name){
   }
 
   if(!succeeded.length){
-    body.innerHTML=`<div class="tryon-error">Try-on failed for every piece in this outfit:<br>${failed.join('<br>')}<br><br>If you're on the free demo, this is usually rate-limiting — wait a moment and try again.</div>`;
+    body.innerHTML=`<div class="tryon-error">Try-on failed for every piece in this outfit:<br>${failed.map(esc).join('<br>')}<br><br>If you're on the free demo, this is usually rate-limiting — wait a moment and try again.</div>`;
     return;
   }
 
-  const failedNote = failed.length ? `<div class="tryon-error" style="padding-bottom:10px">Couldn't add: ${failed.join('; ')}</div>` : '';
-  body.innerHTML=`<img class="tryon-img" src="${current}">${failedNote}<div class="tryon-note">Full outfit preview · layered ${succeeded.length} of ${items.length} piece(s): ${succeeded.join(' → ')}. Each piece is a separate try-on call, so results may drift slightly from step to step.</div>`;
+  const failedNote = failed.length ? `<div class="tryon-error" style="padding-bottom:10px">Couldn't add: ${failed.map(esc).join('; ')}</div>` : '';
+  body.innerHTML=`<img class="tryon-img" src="${esc(current)}">${failedNote}<div class="tryon-note">Full outfit preview · layered ${succeeded.length} of ${items.length} piece(s): ${succeeded.map(esc).join(' → ')}. Each piece is a separate try-on call, so results may drift slightly from step to step.</div>`;
 }
 
 function closeTryonModal(){ document.getElementById('tryon-modal-bg').classList.remove('open'); }
@@ -1107,17 +1370,18 @@ async function sendChat() {
   container.appendChild(el);
   container.scrollTop=container.scrollHeight;
 
-  const profileCtx=S.profile?`\nANALYSED PROFILE:\n- Skin Tone: ${S.profile.skinTone} | Undertone: ${S.profile.undertone} | Season: ${S.profile.seasonalPalette||'unknown'}\n- Face Shape: ${S.profile.faceShape} | Body Shape: ${S.profile.bodyShape}\n- Best Colours: ${(S.profile.bestColors||[]).map(c=>c.name).join(', ')}\n- Avoid: ${(S.profile.avoidColors||[]).map(c=>c.name).join(', ')}\n- Best Fits: ${(S.profile.bestFits||[]).join('; ')}\n- Necklines: ${S.profile.necklines||'—'}\n- Patterns: ${S.profile.patternsTextures||'—'}${S.profile.grooming?`\n- Recommended Haircut: ${S.profile.grooming.haircut||'—'} (${S.profile.grooming.haircutReason||''})\n- Recommended Beard: ${S.profile.grooming.beard||'—'} (${S.profile.grooming.beardReason||''})\n- Recommended Moustache: ${S.profile.grooming.moustache||'—'} (${S.profile.grooming.moustacheReason||''})`:''}`:'No photo analysis completed yet.';
-  const wardrobeCtx=S.wardrobe.length?`\nWARDROBE (${S.wardrobe.length} items): ${S.wardrobe.map(i=>`${i.name}(${i.color},${i.category},${i.matchScore}%)`).join(' | ')}`:'No wardrobe items yet.';
-  const system=`You are a luxury fashion consultant at Atelier AI. Deep expertise in colour theory, body proportion styling, face shape dressing, and fashion trends.${profileCtx}${wardrobeCtx}\n\nAlways reference the user's specific profile. Be warm, authoritative, specific. Give actionable recommendations. 2-4 paragraphs max.`;
+  // The API needs the history to start on a user turn; an odd-length tail ending on this message does.
+  let history=S.chatHistory.slice(-11);
+  if(history[0].role!=='user') history=history.slice(1);
 
   try {
-    const data=await callClaude({ model:'claude-sonnet-5', max_tokens:800, system, messages:S.chatHistory.slice(-10) });
-    const reply=data.content.map(b=>b.text||'').join('');
+    const data=await callClaude('chat', history, [aboutCtx(), profileCtx(), wardrobeCtx()].join('\n\n'));
+    const reply=replyText(data);
     document.getElementById(tid)?.remove();
     appendMsg('ai',reply);
     S.chatHistory.push({role:'assistant',content:reply});
   } catch(err) {
+    S.chatHistory.pop(); // drop the unanswered message so turns keep alternating
     document.getElementById(tid)?.remove();
     appendMsg('ai',`Connection error: ${err.message}. Please try again.`);
   }
@@ -1128,7 +1392,8 @@ function appendMsg(role,text){
   const container=document.getElementById('chat-messages');
   const div=document.createElement('div');
   div.className=`cmsg ${role}`;
-  div.innerHTML=`<div class="cav ${role==='ai'?'ai':'user'}">${role==='ai'?'✦':'A'}</div><div class="cbubble">${text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong style="color:var(--gold2)">$1</strong>')}</div>`;
+  const html=esc(text).replace(/\*\*(.*?)\*\*/g,'<strong style="color:var(--gold2)">$1</strong>').replace(/\n/g,'<br>');
+  div.innerHTML=`<div class="cav ${role==='ai'?'ai':'user'}">${role==='ai'?'✦':'A'}</div><div class="cbubble">${html}</div>`;
   container.appendChild(div);
   container.scrollTop=container.scrollHeight;
 }
@@ -1173,7 +1438,7 @@ function renderTracker(){
     recentList.innerHTML=recent.map(r=>{
       const d=new Date(r.date+'T00:00:00');
       const label=`${MONTH_NAMES[d.getMonth()].slice(0,3)} ${d.getDate()}, ${d.toLocaleDateString('en-US',{weekday:'short'})}`;
-      return `<div class="ritem"><div class="rdate">${label}</div><div class="rcolors">${(r.colors||[]).map(c=>`<div class="rcol" style="background:${c}"></div>`).join('')}</div><div class="rocc">${r.name}</div><div class="rscore">${r.score}%</div></div>`;
+      return `<div class="ritem"><div class="rdate">${label}</div><div class="rcolors">${(r.colors||[]).map(c=>`<div class="rcol" style="background:${safeHex(c)}"></div>`).join('')}</div><div class="rocc">${esc(r.name)}</div><div class="rscore">${Number(r.score)||0}%</div></div>`;
     }).join('');
   }
   document.getElementById('tracker-sub').textContent=`${MONTH_NAMES[month]} ${year} · Track every outfit you wear and plan what to wear next`;
